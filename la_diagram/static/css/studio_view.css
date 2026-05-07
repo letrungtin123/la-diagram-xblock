@@ -1,0 +1,121 @@
+.la-diagram-studio-wrapper {
+    padding: 20px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.la-diagram-studio-wrapper h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.la-diagram-section {
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.la-diagram-item {
+    border: 1px solid #eee;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    position: relative;
+    background: #fafafa;
+}
+.la-diagram-item .remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+}
+.la-diagram-form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+.la-diagram-form-col {
+    flex: 1;
+}
+.la-diagram-form-col label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+.la-diagram-form-col input, .la-diagram-form-col select {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+.la-diagram-add-btn {
+    background: #0075b4;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.la-diag.remove-btn:hover {
+    background-color: #c82333;
+}
+
+/* LIVE PREVIEW STYLES */
+.preview-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    cursor: pointer;
+    transition: transform 0.2s;
+    z-index: 10;
+    position: relative;
+}
+
+.preview-node:hover {
+    transform: scale(1.05);
+}
+
+.preview-node.shape-rect {
+    border-radius: 8px;
+}
+
+.preview-node.shape-circle {
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+}
+
+.preview-node.shape-diamond {
+    transform: rotate(45deg);
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+.preview-node.shape-diamond:hover {
+    transform: rotate(45deg) scale(1.05);
+}
+.preview-node.shape-diamond span {
+    transform: rotate(-45deg);
+    display: block;
+}
+.la-diagram-save-btn {
+    background: #008a00;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+}

@@ -1,0 +1,121 @@
+<div class="la-diagram-studio-wrapper" id="la-diagram-studio-editor" style="padding: 20px; font-family: sans-serif;">
+    <h3 style="font-size: 1.2rem; font-weight: bold; margin-bottom: 20px;">L&A Interactive Diagram Settings</h3>
+    
+    <div style="display: flex; gap: 20px;">
+        <!-- Left: Form Input -->
+        <div style="flex: 1; max-width: 50%; border-right: 1px solid #ccc; padding-right: 20px;">
+            <div class="la-diagram-section">
+                <div class="la-diagram-form-row">
+                    <div class="la-diagram-form-col">
+                        <label>Display Name</label>
+                        <input type="text" id="diagram-display-name" value="{self.display_name}">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nơi chứa logic lưới ẩn -->
+            <input type="hidden" id="diagram-data-json" value='{data_json}'>
+
+            <div class="la-diagram-section">
+                <h4>1. Khai báo Shapes (Nodes)</h4>
+                <p style="font-size: 12px; color: #666;">Nhập tọa độ Hàng (Row) và Cột (Col) để xác định vị trí của Shape trên lưới FE.</p>
+                <div id="nodes-container"></div>
+                <button class="la-diagram-add-btn" id="add-node-btn">+ Thêm Shape</button>
+            </div>
+
+            <div class="la-diagram-section">
+                <h4>2. Khai báo Liên kết (Edges)</h4>
+                <div id="edges-container"></div>
+                <button class="la-diagram-add-btn" id="add-edge-btn">+ Thêm Đường Nối</button>
+            </div>
+        </div>
+
+        <!-- Right: Live Preview -->
+        <div style="flex: 1; padding-left: 10px;">
+            <h4 style="font-weight: bold; margin-bottom: 15px; text-align: center;">Live Preview</h4>
+            <div id="diagram-preview-container" style="position: relative; background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px dashed #ccc; min-height: 400px; display: grid; gap: 2rem;">
+                <!-- Dùng CSS Grid để render nodes, và absolute SVG layer để render edges -->
+                <svg id="preview-edges-layer" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;">
+                    <defs>
+                        <marker id="preview-arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#666" />
+                        </marker>
+                        <marker id="preview-arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#666" />
+                        </marker>
+                    </defs>
+                    <g id="preview-edges-group"></g>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button class="la-diagram-save-btn action-primary" id="save-diagram-btn" style="padding: 10px 20px; background-color: #0075b4; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">💾 Lưu Sơ Đồ</button>
+        <button class="la-diagram-cancel-btn action-secondary" id="cancel-diagram-btn" style="padding: 10px 20px; background-color: #f5f5f5; color: #333; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;">Hủy bỏ</button>
+    </div>
+
+    <!-- Templates -->
+    <template id="node-template">
+        <div class="la-diagram-item node-item">
+            <span class="remove-btn remove-node-btn">X</span>
+            <div class="la-diagram-form-row">
+                <div class="la-diagram-form-col">
+                    <label>Node ID</label>
+                    <input type="text" class="node-id input-trigger-update" placeholder="VD: shape1">
+                </div>
+                <div class="la-diagram-form-col">
+                    <label>Tiêu đề (Label)</label>
+                    <input type="text" class="node-label input-trigger-update" placeholder="Hiển thị trên Shape">
+                </div>
+            </div>
+            <div class="la-diagram-form-row">
+                <div class="la-diagram-form-col">
+                    <label>Hàng (Row)</label>
+                    <input type="number" class="node-row input-trigger-update" min="1" value="1">
+                </div>
+                <div class="la-diagram-form-col">
+                    <label>Cột (Col)</label>
+                    <input type="number" class="node-col input-trigger-update" min="1" value="1">
+                </div>
+                <div class="la-diagram-form-col">
+                    <label>Hình dạng</label>
+                    <select class="node-shape input-trigger-update">
+                        <option value="rect">Hình chữ nhật</option>
+                        <option value="circle">Hình tròn</option>
+                        <option value="diamond">Hình thoi</option>
+                    </select>
+                </div>
+            </div>
+            <div class="la-diagram-form-row">
+                <div class="la-diagram-form-col">
+                    <label>Chuyển cảnh đến (Sub-diagram ID)</label>
+                    <input type="text" class="node-target input-trigger-update" placeholder="Để trống nếu không click">
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="edge-template">
+        <div class="la-diagram-item edge-item">
+            <span class="remove-btn remove-edge-btn">X</span>
+            <div class="la-diagram-form-row">
+                <div class="la-diagram-form-col">
+                    <label>Từ Node ID</label>
+                    <input type="text" class="edge-source input-trigger-update" placeholder="VD: shape1">
+                </div>
+                <div class="la-diagram-form-col">
+                    <label>Đến Node ID</label>
+                    <input type="text" class="edge-target input-trigger-update" placeholder="VD: shape2">
+                </div>
+                <div class="la-diagram-form-col">
+                    <label>Loại đường</label>
+                    <select class="edge-type input-trigger-update">
+                        <option value="solid">Nét liền</option>
+                        <option value="dashed">Nét đứt</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

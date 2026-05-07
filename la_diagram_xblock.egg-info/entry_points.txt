@@ -1,0 +1,2 @@
+[xblock.v1]
+la_diagram = la_diagram.la_diagram:DiagramXBlock
